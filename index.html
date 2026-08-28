@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IIUC Portal - Login</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <main class="auth-page">
+      <div class="auth-container">
+        <div class="auth-header">
+          <div class="logo">IIUC</div>
+          <h1>IIUC Portal</h1>
+          <p>Sign in to access your account</p>
+        </div>
+        <form class="auth-form" action="dashboard.html">
+          <div class="form-group">
+            <label>Student ID</label>
+            <input
+              type="text"
+              id="student-id"
+              name="student-id"
+              placeholder="Enter your student ID"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <div class="form-options">
+            <label class="remember">
+              <input type="checkbox" />
+              Remember me
+            </label>
+            <a>Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <div class="auth-footer">
+          <p>
+            Don't have an account?
+            <a href="signup.html">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

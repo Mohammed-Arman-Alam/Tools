@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Portal - SignUp</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <div class="auth-container signup-container">
+        <div class="auth-header">
+          <div class="logo">IIUC</div>
+          <h1>Create Account</h1>
+          <p>Register for your student account</p>
+        </div>
+
+        <form class="auth-form" action="index.html">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" placeholder="Your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="student-id">Student ID</label>
+            <input type="text" placeholder="Enter student ID" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" placeholder="Your Email" required />
+          </div>
+          <div class="form-group">
+            <label for="Gender">Gender</label>
+            <select required>
+              <option value="">Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="department">Department</label>
+            <select required>
+              <option value="">Select department</option>
+              <option value="cse">Computer Science & Engineering</option>
+              <option value="eee">Electrical & Electronic Engineering</option>
+              <option value="civil">Civil Engineering</option>
+              <option value="english">English</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" placeholder="Create password" required />
+            </div>
+
+            <div class="form-group">
+              <label for="confirm-password">Confirm Password</label>
+              <input
+                type="password"
+                id="confirm-password"
+                placeholder="Confirm password"
+                required
+              />
+            </div>
+          </div>
+
+          <label class="terms">
+            <input type="checkbox" required />
+            <span> I agree to the terms and conditions. </span>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>
+            Already have an account?
+            <a href="index.html">Login here</a>
+          </p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
