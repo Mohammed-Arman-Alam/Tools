@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Calculator</h1>
+    <div class="calculatorContainer">
+      <h3 class="calculatorHeading">মুদি দোকান++</h3>
+      <div class="calculatorDisplay">
+        <p  id="display">0</p>
+        <div id="result">Result: 0</div>
+      </div>
+      <div class="calculatorBtns">
+        <button class="calculatorBtn">0</button
+        ><button class="calculatorBtn">c</button
+        ><button class="calculatorBtn">⌫</button
+        ><button class="calculatorBtn">=</button>
+        <button class="calculatorBtn">7</button
+        ><button class="calculatorBtn">8</button
+        ><button class="calculatorBtn">9</button
+        ><button class="calculatorBtn">x</button>
+        <button class="calculatorBtn">4</button
+        ><button class="calculatorBtn">5</button
+        ><button class="calculatorBtn">6</button
+        ><button class="calculatorBtn">-</button>
+        <button class="calculatorBtn">1</button
+        ><button class="calculatorBtn">2</button
+        ><button class="calculatorBtn">3</button
+        ><button class="calculatorBtn">+</button>
+      </div>
+    </div>
+  </body>
+  <script>
+    const display = document.getElementById("display");
+    const resultDisplay = document.getElementById("result");
+    const buttons = document.querySelectorAll(".calculatorBtn");
+
+    let currentInput = "";
+    let firstNumber = null;
+    let operator = null;
+    let waitingForSecondNumber = false;
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const value = button.textContent;
+
+        if (value === "c") {
+          currentInput = "";
+          firstNumber = null;
+          operator = null;
+          waitingForSecondNumber = false;
+
+          display.textContent = "0";
+          resultDisplay.textContent = "Result: 0";
+
+          return;
+        }
+
+        if (value === "⌫") {
+          currentInput = currentInput.slice(0, -1);
+          display.textContent = currentInput || "0";
+
+          return;
+        }
+
+        if (["+", "-", "x"].includes(value)) {
+          if (currentInput === "") return;
+
+          firstNumber = Number(currentInput);
+          operator = value;
+
+          waitingForSecondNumber = true;
+          currentInput = "";
+
+          display.textContent = "0";
+
+          return;
+        }
+
+        if (value === "=") {
+          if (
+            firstNumber !== null &&
+            operator !== null &&
+            currentInput !== ""
+          ) {
+            const secondNumber = Number(currentInput);
+            let result;
+
+            if (operator === "+") {
+              result = firstNumber + secondNumber;
+            }
+
+            if (operator === "-") {
+              result = firstNumber - secondNumber;
+            }
+
+            if (operator === "x") {
+              result = firstNumber * secondNumber;
+            }
+
+            resultDisplay.textContent = `${firstNumber} ${operator} ${secondNumber} = ${result}`;
+
+            display.textContent = result;
+
+            currentInput = String(result);
+            firstNumber = null;
+            operator = null;
+            waitingForSecondNumber = true;
+          }
+
+          return;
+        }
+
+        if (!isNaN(value)) {
+          if (waitingForSecondNumber) {
+            currentInput = value;
+            waitingForSecondNumber = false;
+          } else {
+            currentInput += value;
+          }
+
+          display.textContent = currentInput;
+        }
+      });
+    });
+  </script>
+</html>
