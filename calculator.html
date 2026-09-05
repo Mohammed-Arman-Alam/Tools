@@ -9,9 +9,8 @@
   <body>
     <h1>Calculator</h1>
     <div class="calculatorContainer">
-      <h3 class="calculatorHeading">মুদি দোকান++</h3>
       <div class="calculatorDisplay">
-        <p  id="display">0</p>
+        <p id="display">0</p>
         <div id="result">Result: 0</div>
       </div>
       <div class="calculatorBtns">
@@ -31,6 +30,7 @@
         ><button class="calculatorBtn">2</button
         ><button class="calculatorBtn">3</button
         ><button class="calculatorBtn">+</button>
+        <button class="calculatorBtn">/</button>
       </div>
     </div>
   </body>
@@ -44,88 +44,125 @@
     let operator = null;
     let waitingForSecondNumber = false;
 
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const value = button.textContent;
+    function handleInput(value) {
+      if (value === "c") {
+        currentInput = "";
+        firstNumber = null;
+        operator = null;
+        waitingForSecondNumber = false;
 
-        if (value === "c") {
-          currentInput = "";
+        display.textContent = "0";
+        resultDisplay.textContent = "Result: 0";
+
+        return;
+      }
+
+      if (value === "⌫") {
+        currentInput = currentInput.slice(0, -1);
+        display.textContent = currentInput || "0";
+
+        return;
+      }
+
+      if (["+", "-", "x", "/"].includes(value)) {
+        if (currentInput === "") return;
+
+        firstNumber = Number(currentInput);
+        operator = value;
+
+        waitingForSecondNumber = true;
+        currentInput = "";
+
+        display.textContent = "0";
+
+        return;
+      }
+
+      if (value === "=") {
+        if (firstNumber !== null && operator !== null && currentInput !== "") {
+          const secondNumber = Number(currentInput);
+          let result;
+
+          if (operator === "+") {
+            result = firstNumber + secondNumber;
+          }
+
+          if (operator === "-") {
+            result = firstNumber - secondNumber;
+          }
+
+          if (operator === "x") {
+            result = firstNumber * secondNumber;
+          }
+          if (operator === "/") {
+            result = firstNumber / secondNumber;
+          }
+
+          resultDisplay.textContent = `${firstNumber} ${operator} ${secondNumber} = ${result}`;
+
+          display.textContent = result;
+
+          currentInput = String(result);
           firstNumber = null;
           operator = null;
-          waitingForSecondNumber = false;
-
-          display.textContent = "0";
-          resultDisplay.textContent = "Result: 0";
-
-          return;
-        }
-
-        if (value === "⌫") {
-          currentInput = currentInput.slice(0, -1);
-          display.textContent = currentInput || "0";
-
-          return;
-        }
-
-        if (["+", "-", "x"].includes(value)) {
-          if (currentInput === "") return;
-
-          firstNumber = Number(currentInput);
-          operator = value;
-
           waitingForSecondNumber = true;
-          currentInput = "";
-
-          display.textContent = "0";
-
-          return;
         }
 
-        if (value === "=") {
-          if (
-            firstNumber !== null &&
-            operator !== null &&
-            currentInput !== ""
-          ) {
-            const secondNumber = Number(currentInput);
-            let result;
+        return;
+      }
 
-            if (operator === "+") {
-              result = firstNumber + secondNumber;
-            }
-
-            if (operator === "-") {
-              result = firstNumber - secondNumber;
-            }
-
-            if (operator === "x") {
-              result = firstNumber * secondNumber;
-            }
-
-            resultDisplay.textContent = `${firstNumber} ${operator} ${secondNumber} = ${result}`;
-
-            display.textContent = result;
-
-            currentInput = String(result);
-            firstNumber = null;
-            operator = null;
-            waitingForSecondNumber = true;
-          }
-
-          return;
+      if (!isNaN(value)) {
+        if (waitingForSecondNumber) {
+          currentInput = value;
+          waitingForSecondNumber = false;
+        } else {
+          currentInput += value;
         }
 
-        if (!isNaN(value)) {
-          if (waitingForSecondNumber) {
-            currentInput = value;
-            waitingForSecondNumber = false;
-          } else {
-            currentInput += value;
-          }
+        display.textContent = currentInput;
+      }
+    }
 
-          display.textContent = currentInput;
-        }
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        handleInput(button.textContent);
       });
+    });
+    document.addEventListener("keydown", (event) => {
+      const key = event.key;
+
+      if (key >= "0" && key <= "9") {
+        handleInput(key);
+        return;
+      }
+
+      if (key === "+" || key === "-") {
+        handleInput(key);
+        return;
+      }
+
+      if (key === "*" || key === "x") {
+        handleInput("x");
+        return;
+      }
+
+      if (key === "Enter" || key === "=") {
+        handleInput("=");
+        return;
+      }
+      if (key === "/") {
+        handleInput("/");
+        return;
+      }
+
+      if (key === "Backspace") {
+        handleInput("⌫");
+        return;
+      }
+
+      if (key === "Escape" || key.toLowerCase() === "c") {
+        handleInput("c");
+      }
     });
   </script>
 </html>
